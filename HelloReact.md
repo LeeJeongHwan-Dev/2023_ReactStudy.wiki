@@ -47,7 +47,7 @@
 
 <br/><br/>
 
-**Virtual Dom을 설명하기 전에 우리는 Dom이 무엇인지 알아야 한다.** <br/>
+#### Virtual Dom을 설명하기 전에 우리는 Dom이 무엇인지 알아야 한다. <br/>
 **Dom은 Document Object Model로 HTML에 작성한 코드를 브라우저 안에 나타내고, 사용자의 입력을 처리하는 객체들이 실체화된 형태를 뜻한다.**
 
 **그럼 Virtual Dom은 뭘까? Virtual Dom은 메모리상에만 존재한다.** <br/>
@@ -57,4 +57,4 @@
 **2. Virtual Dom에 사용자의 처리에 따른 결과를 적용한다.** <br/>
 **3. Virtual Dom과 실제 Dom을 비교하여 바뀐 부분만 실제 Dom에 적용한다.** <br/>
 
-#### 이처럼 React는 Virtual Dom 개념을 적용하여 Dom에서 떨어지는 효율성을 올려주고, 사용자에게 보다 자연스러운 웹 페이이지를 제공하기 때문에 React를 사용해야 한다.
+**이처럼 React는 Virtual Dom 개념을 적용하여 Dom에서 떨어지는 효율성을 올려주고, 사용자에게 보다 자연스러운 웹 페이이지를 제공하기 때문에 React를 사용해야 한다.**

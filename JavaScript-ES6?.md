@@ -232,3 +232,80 @@ meow
 **결론부터 말하자면 화살표 함수에는 this가 없다.**<br/>
 **하지만 이로 인해 그 상위 환경에서 this를 참조하여 사용한다. 이로 인해 cat 함수에서 발생한 문제가 해결되는 것이다.** <br/><br/>
 **⚠ 메서드에서 사용하게 되면 의도치 않게 undefined가 출력될 수 있으니 참조 범위를 잘 생각해서 사용해야 한다.** <br/><br/>
+
+## ⚙️ 구조 분해와 구조 할당 사용 방법
+우리가 기존 javaScript 문법에서는 key - value 형식으로 obj을 구성하면 obj.key1 형식으로 값을 가져와 변수에 할당해 줘야 했다.<br/>
+하지만 ES6부터는 위 과정이 매우 편해졌다. 아래 코드를 참고해 보자.<br/>
+
+```javaScript
+let list = [0, 1];
+let [num1, num2, num3 = -1] = list;
+
+console.log(num1);
+
+let obj = {
+  key: "one",
+  key2: "two",
+};
+
+let { key: newKey, key2, key3 = "default key" } = obj;
+
+console.log(key2);
+```
+
+정말 심플하지 않은가? 기존 javaScript는 인덱스를 지정하여 변수에 복사해 줘야 했다. 하지만 위의 코드처럼 ES6 문법을 사용하면 손쉽게 구조를 분해하고 할당할 수 있다.
+
+## 🗂️ 라이브러리 의존성 관리
+해당 부분은 간략하게 설명하고 차후 실습을 통해 알아보는게 좋을것 같다.
+
+```javascript
+import name from './path';
+```
+
+위와 같이 호출할 이름과 from은 해당 모듈의 경로를 작성하여 javaScript가 실행될 때 관련된 의존 파일을 모두 내려 받고 코드를 구동한다. </br>
+
+## 🚃 배열 함수
+
+ES5에서 이미 여러 배열 함수들이 있지만 해당 파트에서는 forEach(), map(), reduce() 함수와 같이 자주 사용되는 함수를 살펴보겠다.
+
+**forEach()?** <br/>
+
+```javascript
+let item = [0, 1, 2, 3, 4, 5];
+
+item.forEach((item) => {
+  console.log(item);
+});
+```
+
+위와 같이 기본 for문에서 순번과 배열의 크기 지정 과정을 생략할 수 있다. <br/><br/>
+
+**map()?** <br/>
+map과 forEach의 가장 큰 차이는 가변 변수(let)과 불변 변수 const 사용 가능 유/무이다. <br/>
+또한, map은 각 배열 요소를 정의된 함수를 통해 변환한 결괏값들로 새 배열을 반환한다. 아래 코드를 보자. <br/>
+
+```javascript
+let item = [0, 1, 2, 3, 4, 5];
+
+const item_list = item.map((item) => {
+  return item;
+});
+
+console.log(item_list);
+
+```
+
+해당 코드를 실행하면 정상적으로 배열이 출력된다. 하지만 map 부분을 forEach()로 변경하면 undefined가 출력되는 것을 확인할 수 있다. <br/>
+이처럼 map()은 새로운 배열을 만들고 return 한다는 점을 인지하고 있자. <br/><br/>
+
+**reduce()?** <br/>
+
+reduce 함수는 특정 형식을 객체로 변환하고 싶을 때 사용하는 함수이다. 이번 예제에서는 0 ~ 10의 합을 구하는 함수로 살펴보겠다. <br/>
+
+```javascript
+function numberSum(numbers) {
+  return numbers.reduce((total, num) => total + num, 0);
+}
+
+console.log(numberSum([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]));
+```

@@ -137,9 +137,98 @@ TypeError: Assignment to constant variable.
 ```javascript
 class car{
 
-작성중
+fuel = 0;
+
+  static create(fuel) {
+    return new Car(fuel);
+  }
+
+  constructor(fuel) {
+    this.fuel = fuel;
+  }
+
+  printFuel() {
+    console.log(this.fuel);
+  }
 
 }
+
+var redCar = new Car(100); //
+redCar.printFuel();
+
+var blueCar = Car.create(50); // static 선언된 정적 메소드는 객체를 생성하지 않아도 바로 호출할 수 있다.
+blueCar.printFuel();
+
 ```
+위와 같이 ES6 문법을 적용하면 JavaScript에서도 class 개념을 사용할 수 있다. 또한, 정적 메소드를 이용하면 클래스를 이용한 함수 호출도 가능하다.<br/>
 
+## ➡️ 화살표 함수?
+우리는 익명 함수라는 것을 알고 있을것이다. 말그대로 이름이 없는 함수를 익명 함수라한다. 왜 갑자기 익명 함수 이야기를 하는지 아래 코드를 살펴보자. <br/>
 
+```javaScript
+var sum = (num1,num2) =>{
+   return num1 + num2;
+};
+
+var sum2 = function(num1,num2){
+  return num1 + num2;
+};
+
+console.log(sum(1,2));
+console.log(sum2(1,2));
+
+```
+위 결과를 실행하면 똑같이 3이 출력되는걸 확인할 수 있다. 그럼 sum 함수와 sum2 함수는 어떤 차이가 있을까? <br/>
+먼저 sum은 화살표를 사용하여 함수를 구현한 변수이다. <br/><br/>
+
+반대로, sum2는 이름이 없는 함수 즉, 익명 함수이다. <br/>
+두 함수를 잘 비교하면 화살표의 유/무와 function 키워드 사용 유/무를 확인할 수 있다. <br/><br/>
+
+## 🤔 this 바인딩?
+
+ES6에서 function 안에서 this를 사용하면 상당히 당황스러운 일이 발생한다. 
+아래 코드를 살펴보자. <br/>
+
+```javascript
+const cat = {
+  sounds: "meow",
+  foo1: function () {
+    const foo2 = function () {
+      console.log(this.meow);
+    };
+    foo2();
+  }
+};
+```
+~~~
+undefined
+~~~
+
+위 코드를 실행하면 결괏값이 어떻게 나올까? 우리는 meow를 예상할 것이다. 하지만 undefined이 출력된다. <br/>
+왜 그럴까? javaScript의 function 안에서 사용되는 this는 함수 호출 시에 함수 내부의 this는 지정되지 않는다. <br/> <br/>
+
+충격적이다. 그럼 우리는 이와 같은 상황을 어떤 식으로 해결해야 할까? 그때 사용되는 게 화살표 함수이고 this 바인딩이다. <br/>
+아래 코드를 살펴보자. <br/>
+
+```javascript
+const cat2 = {
+  sounds: "meow",
+  foo1: function () {
+    const foo2 = () => {
+      console.log(this.sounds);
+    };
+    foo2();
+  },
+};
+```
+~~~
+meow
+~~~
+
+위 코드를 살펴보면 아주 작은 차이가 하나 있다. 바로 foo2의 기존 Function을 화살표 함수로 변경했다. <br/>
+그 결과 meow가 정상 출력된 걸 확인할 수 있다.<br/><br/>
+
+어떤 차이점이 있을까? <br/>
+**결론부터 말하자면 화살표 함수에는 this가 없다.**<br/>
+**하지만 이로 인해 그 상위 환경에서 this를 참조하여 사용한다. 이로 인해 cat 함수에서 발생한 문제가 해결되는 것이다.** <br/><br/>
+**⚠ 메서드에서 사용하게 되면 의도치 않게 undefined가 출력될 수 있으니 참조 범위를 잘 생각해서 사용해야 한다.** <br/><br/>

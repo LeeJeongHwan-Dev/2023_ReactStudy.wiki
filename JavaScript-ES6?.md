@@ -301,7 +301,10 @@ console.log(item_list);
 **reduce()?** <br/>
 
 reduce 함수는 특정 형식을 객체로 변환하고 싶을 때 사용하는 함수이다. 이번 예제에서는 0 ~ 10의 합을 구하는 함수로 살펴보겠다. <br/>
+아래 코드에서 reduce(함수식, 초기값)으로 구성되어 있고, reduce 함수는 배열을 순회하며 함수에 할당하며 실행된다. <br/>
+그 결과, 55라는 값이 출력되는 것을 확인할 수 있다. <br/><br/>
 
+우리는 이를 단순히 배열 더해주는 코드 정도로 생각하면 안 된다. 배열을 숫자로 바꿔주는 코드로 생각하여 차후 응용할 수 있어야 한다.<br/>
 ```javascript
 function numberSum(numbers) {
   return numbers.reduce((total, num) => total + num, 0);
@@ -309,3 +312,31 @@ function numberSum(numbers) {
 
 console.log(numberSum([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]));
 ```
+## ⏰ 비동기 함수
+
+우리가 작성한 코드는 순서에 맞게 적절하게 실행된다.<br/> 
+하지만 Web 특성상 서버의 응답을 기다리기도 하고, 늦게 작업을 처리해야하는 경우와 같이 특정 시기에 특정 작업을 해야한다.<br/>
+이를 위해 존재하는게 비동기 함수이다. setTimeout() 함수를 사용하면된다.<br/><br/>
+
+아래 예제를 살펴보자.<br/><br/>
+
+```javascript
+function work1() {
+  setTimeout(() => console.log("ok"), 100);
+}
+
+function urgentWork() {
+  console.log("first ok");
+}
+
+work1();
+urgentWork();
+```
+
+위 코드를 실행하면 어떤 결과가 나올까? first ok가 먼저 출력된다. <br/>
+
+이유는 간단하다. setTimeout() 함수는 첫 번째 인자 값으로 작동할 내용을 입력받고,<br/> 
+두 번째 인자 값으로 지연 시간을 할당하기 때문에 위와 같은 결과가 일어난 것이다.<br/>
+
+이외에도 비동기 함수 사용 방법은 무궁무진하지만 우선 이런 느낌이구나를 익히고 차후 실습에서 사용해 보며 적용해 보는 게 좋을 것 같다. <br/>
+

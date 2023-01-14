@@ -15,7 +15,7 @@ class App extends React.Component{
 }
 
 ```
-
+<br/>
 위 코드는 App.jsx의 파일 내용이다. 내용을 살펴보자.<br/>
 App.jsx는 MyName.jsx를 하위에 두고 있는 상위 컴포넌트이다.<br/><br/>
 
@@ -25,7 +25,7 @@ App.jsx는 MyName.jsx를 하위에 두고 있는 상위 컴포넌트이다.<br/>
 name이라는 이름을 가진 프로퍼티를 사용하여 "Lee"라는 문자열을 넘겨준 것이다.<br/>
 여기서 기억해야 할 중요 내용 중 하나는 "읽기 전용"으로 넘겨준다는 것이다. <br/><br/>
 
-**만약, 임의로 값을 수정하려 한다면 콘솔에서 오류가 출력되는 것을 확인할 수 있다.**<br/>
+**만약, 임의로 값을 수정하려 한다면 콘솔에서 오류가 출력되는 것을 확인할 수 있다.**<br/><br/>
 
 ## 📝 프로퍼티 자료형 선언하기
 
@@ -52,11 +52,11 @@ PropsComponent.propTypes = {
 };
 ...
 ```
-
+<br/>
 위와 같이 React에서 제공하는 'prop-types'을 사용해 프로퍼티의 자료형을 지정할 수 있다.<br/>
 위 코드는 name 프로퍼티의 자료형을 String으로 선언한 경우이다.<br/><br/>
 
-**String 이외에도 [불리언, 숫자 값, 배열 값, 객체 값, 노드 값, 함수값]등 다양한 자료형을 가질 수 있다.**
+**String 이외에도 [불리언, 숫자 값, 배열 값, 객체 값, 노드 값, 함수값]등 다양한 자료형을 가질 수 있다.**<br/><br/>
 
 ## ⭐️ 필수 프로퍼티 사용하기
 
@@ -88,9 +88,9 @@ ChildComponent2.propTypes = {
   requiredStringValue: PropsTypes.string.isRequired,
 };
 ```
-
+<br/>
 위 코드를 참고해 보면 isRequired를 사용해 requiredStringValue 프로퍼티에 string 자료형을 가진 값을 꼭 전달해 줘야 함을 지정했다. <br/>
-만약 requiredStringValue 값을 비워놓고 name에 다른 자료형 값을 넘겨주면 console에서 오류가 출력되는 것을 확인할 수 있다. <br/>
+만약 requiredStringValue 값을 비워놓고 name에 다른 자료형 값을 넘겨주면 console에서 오류가 출력되는 것을 확인할 수 있다. <br/><br/>
 
 ## ✅ 프로퍼티에 기본값 지정하기
 만약 프로퍼티가 특정 값이 들어오면 그 값을 적용하고 특정 값이 들어오지 않으면 default 값을 적용하고 싶다면 어떻게 해야 할까?<br/>
@@ -103,8 +103,9 @@ ChildComponent2.defaultProps = {
 }
 ...
 ```
+<br/>
 ChildComponent2 코드를 예로 추가된 내용이다. 프로퍼티 자료형을 지정해 주는 것과 별반 다를것이 없다. <br/>
-단지 defaultProps를 사용하여 "프로퍼티명 : 지정 값" 을 입력하면 된다.
+단지 defaultProps를 사용하여 "프로퍼티명 : 지정 값" 을 입력하면 된다.<br/><br/>
 
 ## 🔍 State?
 
@@ -144,7 +145,7 @@ class StateExample extends Component {
 }
 
 ```
-
+<br/>
 위 예제를 간단하게 살펴보자. 버튼이 클릭되면 increaseCount() 함수가 호출된다. 해당 함수는 setState를 포함하고 있다. <br/>
 해당 함수가 작동하면 setState에 의해 count state가 + 1 되는 간단한 코드이다. <br/><br/>
 
@@ -185,7 +186,7 @@ class ForceUpdateExample extends Component {
   }
 }
 ```
-
+<br/>
 위 예제 코드를 살펴보자. 생성자를 사용해 초기 state를 정의하고, 4초 후에 작동할 handleData 함수를 지정했다.<br/>
 이후 handleData 함수에 의해 state 값이 변경되고 forceUpdate()를 호출해 화면을 render 했다.<br/><br/>
 

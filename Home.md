@@ -9,4 +9,4 @@ JavaScript의 ES6 문법을 간단한게 살펴보는 단원입니다. [둘러�
 
 #
 ### 03. Component? JSX?
-React의 컴포넌트 개념과 JSX를 살펴보는 단원입니다. [둘러보기](https://github.com/LeeJungHwan-Dev/2023_ReactStudy/wiki/Componet%3F-JSX%3F)
+React의 컴포넌트 개념과 JSX를 살펴보는 단원입니다. [둘러보기](https://github.com/LeeJungHwan-Dev/2023_ReactStudy/wiki/Component%3F-JSX%3F)

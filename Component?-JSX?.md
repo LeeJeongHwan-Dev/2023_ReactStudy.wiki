@@ -1,4 +1,4 @@
-# JSX란 무엇일까?
+# 📑 JSX란 무엇일까?
 JSX는 JavaScript에 XML을 추가한 확장형 문법이다. 아래 코드를 참고해보자.
 
 ```javaScript

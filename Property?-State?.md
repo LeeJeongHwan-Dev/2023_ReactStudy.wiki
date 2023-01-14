@@ -58,7 +58,7 @@ PropsComponent.propTypes = {
 
 **String 이외에도 [불리언, 숫자 값, 배열 값, 객체 값, 노드 값, 함수값]등 다양한 자료형을 가질 수 있다.**
 
-## ⭐필수 프로퍼티 사용하기
+## ⭐️ 필수 프로퍼티 사용하기
 
 특정 컴포넌트에 꼭 값을 전달해야 하는 경우 해당 프로퍼티를 필수 프로퍼티로 설정하면 된다.<br/>
 아래 예제를 살펴보자.<br/>
@@ -151,7 +151,7 @@ class StateExample extends Component {
 **하지만, setState() 작동하면 즉각적인 반응이 일어나는 것처럼 보이지만 setState()는 기본적으로 비동기 방식으로 작동한다.**<br/>
 **또한, setState()가 호출되고 값에 변화가 생기면 render()가 작동하여 화면이 그려진다는 것을 알고 있자.**<br/><br/>
 
-## ⚠ forceUpdate()?<br/>
+## ⚠️ forceUpdate()?<br/>
 꼭 setState()를 사용해 화면을 업데이트할 필요는 없다. state의 검증 작업 없이 화면을 새로 출력하고 싶다면<br/>
 forceUpdate()를 사용하면 된다. 아래 예제를 통해 학습해 보자.
 

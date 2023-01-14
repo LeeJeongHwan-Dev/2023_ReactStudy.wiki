@@ -13,4 +13,4 @@ React의 컴포넌트 개념과 JSX를 살펴보는 단원입니다. [둘러보�
 
 #
 ### 04. Property? State?
-React의 컴포넌트간 데이터 관리를 살펴보는 단원입니다. [둘러보기](https://github.com/LeeJungHwan-Dev/2023_ReactStudy/wiki/Component%3F-JSX%3F)
+React의 컴포넌트간 데이터 관리를 살펴보는 단원입니다. [둘러보기](https://github.com/LeeJungHwan-Dev/2023_ReactStudy/wiki/Property%3F-State%3F)
